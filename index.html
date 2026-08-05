@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="蓝奏云链接在线解析工具，支持提取码，一键复制直链下载" />
+  <title>蓝奏云解析 · 在线直链工具</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+  </div>
+
+  <main class="container">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-mark">LZ</span>
+        <div>
+          <h1>蓝奏云解析</h1>
+          <p>在线解析分享链接 · 获取高速直链</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="card">
+      <form id="parse-form" autocomplete="off">
+        <div class="field">
+          <label for="url">分享链接</label>
+          <input
+            type="text"
+            id="url"
+            name="url"
+            placeholder="粘贴分享链接，可连同提取码一起粘贴，如：https://sfel.lanzoum.com/ivWiF405lfwd 密码：98vg"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="pwd">提取码（可选）</label>
+          <input
+            type="text"
+            id="pwd"
+            name="pwd"
+            placeholder="文件有密码时填写"
+            maxlength="16"
+          />
+        </div>
+
+        <button type="submit" id="submit-btn" class="btn-primary">
+          <span class="btn-label">开始解析</span>
+          <span class="spinner" hidden></span>
+        </button>
+      </form>
+
+      <div id="error-box" class="error-box" hidden></div>
+
+      <div id="result" class="result" hidden>
+        <div class="result-head">
+          <div class="file-info">
+            <span class="file-icon">&#128196;</span>
+            <div>
+              <p class="file-name" id="file-name">文件</p>
+              <p class="file-meta" id="file-meta"></p>
+            </div>
+          </div>
+          <span class="badge" id="file-badge">直链</span>
+        </div>
+
+        <div class="url-box">
+          <code id="dl-url"></code>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" id="copy-btn">复制链接</button>
+          <button type="button" class="btn btn-primary small" id="open-btn">跳转下载</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>解析结果仅用于个人学习与文件管理，请遵守相关法律法规。</p>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
